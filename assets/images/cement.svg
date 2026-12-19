@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" fill="none">
+  <rect width="80" height="80" rx="14" fill="#E2E8F0"/>
+  <rect x="16" y="18" width="48" height="44" rx="6" fill="#475569"/>
+  <rect x="22" y="26" width="36" height="14" rx="3" fill="#F59E0B"/>
+  <text x="40" y="36" text-anchor="middle" font-family="monospace" font-size="9" font-weight="bold" fill="#0F172A">PCB40</text>
+  <rect x="24" y="46" width="32" height="4" rx="2" fill="#94A3B8"/>
+  <rect x="28" y="53" width="24" height="3" rx="1.5" fill="#94A3B8"/>
+</svg>
