@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UTC2 Build Stock</title>
+</head>
+<body>
+  <script type="module">
+    import { getCurrentUser } from './js/store.js';
+    window.location.replace(getCurrentUser() ? 'app.html' : 'login.html');
+  </script>
+</body>
+</html>

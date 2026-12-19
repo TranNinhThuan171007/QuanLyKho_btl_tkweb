@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảng điều khiển — UTC2 Build Stock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="app-sidebar no-print">
+      <div class="p-4 flex items-center justify-between border-b border-slate-800">
+        <a href="index.html" class="flex items-center gap-2.5 text-white no-underline">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg font-extrabold text-xs" style="background: var(--color-amber-500); color: #0f172a">U2</span>
+          <div>
+            <div class="font-bold text-sm leading-tight">UTC2 Build Stock</div>
+            <div id="sidebar-role-badge" class="text-[11px] text-amber-400 font-semibold"></div>
+          </div>
+        </a>
+        <button type="button" id="close-sidebar-btn" class="lg:hidden text-slate-400 hover:text-white px-2 py-1" aria-label="Đóng menu">✕</button>
+      </div>
+
+      <nav id="sidebar-nav" class="flex-1 p-3 space-y-1 overflow-y-auto" aria-label="Menu chức năng"></nav>
+
+      <div class="p-3 border-t border-slate-800 space-y-2 text-xs">
+        <div class="px-2 py-1.5 rounded bg-slate-800/70">
+          <div id="sidebar-user-name" class="font-semibold text-white truncate"></div>
+          <div id="sidebar-user-email" class="text-slate-400 truncate"></div>
+        </div>
+        <button type="button" id="logout-btn" class="btn btn--ghost btn--sm w-full" style="color: #cbd5e1; border-color: #334155">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="app-main">
+      <header class="app-header no-print">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <button type="button" id="open-sidebar-btn" class="lg:hidden btn btn--ghost btn--sm" aria-label="Mở menu">☰</button>
+          <div class="relative flex-1 max-w-sm">
+            <input id="global-search" type="search" class="form-field__input text-sm" placeholder="Tìm mã VT, tên vật tư, công trình..." />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap justify-end">
+          <button type="button" id="low-alert-btn" class="btn btn--ghost btn--sm" title="Xem vật tư tồn thấp">
+            🔔 <span id="low-alert-count" class="font-mono-code font-bold text-amber-500">0</span>
+          </button>
+          <button type="button" id="theme-toggle-btn" class="btn btn--ghost btn--sm" aria-label="Đổi Dark/Light mode">🌙</button>
+        </div>
+      </header>
+
+      <main id="workspace-root" class="p-4 md:p-6 space-y-6 flex-1 no-print"></main>
+    </div>
+  </div>
+
+  <!-- Modal & Print Containers -->
+  <div id="modal-backdrop" class="modal-backdrop is-hidden no-print" role="dialog" aria-modal="true">
+    <div id="modal-content" class="modal-panel"></div>
+  </div>
+  <div id="print-slip-root" class="hidden print:block"></div>
+  <div id="toast-stack" class="toast-stack no-print" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
